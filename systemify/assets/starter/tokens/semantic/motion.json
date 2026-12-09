@@ -1,0 +1,19 @@
+{
+  "semantic": {
+    "motion": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.fast}"
+      },
+      "duration-panel": {
+        "$type": "duration",
+        "$value": "{primitive.duration.base}",
+        "$description": "The mobile menu sliding in."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.standard}"
+      }
+    }
+  }
+}

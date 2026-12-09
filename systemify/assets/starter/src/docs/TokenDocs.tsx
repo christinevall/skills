@@ -1,6 +1,6 @@
 /**
  * Building blocks for the Foundations pages. Everything is read from
- * src/tokens/tokens.resolved.json (generated from tokens.json), so the docs
+ * src/tokens/tokens.resolved.json (generated from the files in tokens/), so the docs
  * can never show a value the code does not have.
  */
 import tokens from '../tokens/tokens.resolved.json';

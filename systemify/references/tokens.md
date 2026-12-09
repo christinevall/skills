@@ -1,6 +1,6 @@
 # Tokens: structure, naming, units, modes
 
-One `tokens/tokens.json` is the single source. `scripts/build-tokens.mjs` turns it into
+The `tokens/` folder is the single source, **one file per tier** (see "Files" below). `scripts/build-tokens.mjs` merges the files and turns them into
 `tokens.css` (CSS variables + one media query per breakpoint mode) and
 `tokens.resolved.json` (for docs and checks). Never edit the generated files.
 
@@ -13,7 +13,26 @@ Group Report; https://www.designtokens.org/tr/2025.10/format/).
 - Aliases: `"{primitive.color.neutral.900}"`.
 - Spec-valid values are objects: colour `{ "colorSpace": "srgb", "components": [0,0.4,0.8], "hex": "#0066cc" }`, dimension `{ "value": 1.5, "unit": "rem" }`. Plain strings (`"#0066cc"`, `"1.5rem"`) are still what most tools and files use. The build script accepts both. Pick one per file; use objects if the file will go through a spec-strict tool such as Terrazzo.
 - The spec allows only `px` and `rem` for dimension units. This system also uses `em` (breakpoints, letter spacing) and that is a known deviation: write it in GAPS.md.
-- Settings for the build live at the root: `"$extensions": { "systemify": { "prefix": "ac" } }`.
+- Settings for the build live in `tokens/config.json`: `"$extensions": { "systemify": { "prefix": "ac" } }`.
+
+## Files (one per tier, aliases across files)
+
+```text
+tokens/
+  config.json          settings only: CSS prefix, extra contrast pairs (no tokens)
+  primitive.json       tier 1: the raw palette and scales
+  semantic/
+    color.json         tier 2, one file per category: text, surface, border, action, accent
+    typography.json    the size, line-height and tracking parts, plus the composite text styles
+    layout.json        columns, gutter, margin, content width, space scale, z-index layers
+    shape.json         radius, border width, focus ring, icon sizes (shadows only if the source has them)
+    motion.json        durations and easing
+  component.json       tier 3: only values one component owns
+```
+
+- A file holds one tier. Semantic tokens alias primitives with `"{primitive.color.neutral.800}"`; the build merges all files first, so aliases work across files. A token defined in two files is an error.
+- Why: a designer opens `semantic/color.json` and sees only colour; a change to a primitive never hides inside a component file; tools that read DTCG (Terrazzo, Tokens Studio, Style Dictionary) all accept multiple files.
+- Storybook has a Foundations / Tokens page that lists all three tiers with the "points to" chain, so the semantic tier is never hidden behind the palette.
 
 ## Tiers
 
@@ -90,6 +109,7 @@ uses `font: var(--ac-text-heading-lg); letter-spacing: var(--ac-text-heading-lg-
 - Name breakpoints like media queries, by size (`md`, `lg`, add `sm` or `xl` if needed), never after devices (`tablet`, `desktop`): devices change, sizes don't.
 - The breakpoints are tokens: `primitive.breakpoint.md` / `.lg` (in `em`). The build reads the mode names from them, smallest first, and generates the media queries; never type them.
 - Only tokens that change get modes: font sizes, line heights, page margins, gutters, section space. Colours do not.
+- **A mode is never left empty.** Every mode has a measured value, or a value marked "derived, unverified" in the token's `$description`, or the run stops and asks. A missing middle mode silently gives phones' layout to tablets.
 - No fluid type (`clamp()`) unless the source site uses it. Three fixed sizes per style are easier to read, test and talk about.
 - No dark mode unless the source has one. A colour mode would be a second axis (`[data-theme]`), not a breakpoint.
 

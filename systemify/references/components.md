@@ -152,3 +152,30 @@ collections that come from JSON.
 4. **Designer read.** Open the docs page of each component: is the first story the common
    case? Are the props readable without code knowledge? Is the "when to use something
    else" line there?
+
+
+## 9. API completeness (a component is more than the one thing the source shows)
+
+The audit decides how things **look**. It does not decide how complete a component is.
+A button measured once on one page still needs the variants and states every product
+asks for the day after. Give every component this baseline, and mark each addition
+"system-complete, not on source" (audit, token `$description`, GAPS.md):
+
+| Component kind | Baseline API |
+| --- | --- |
+| Button | `variant` (primary and a secondary), `size` (the measured one plus `sm`), `loading` (keeps width, `aria-busy`), `disabled`, `href` (renders a link), `type`, icon slots (`iconStart`, `iconEnd`), `fullWidth`, `className` |
+| Link | the measured variants, `current`, `external` (new tab, hint for screen readers), `plain` (inherits the text style) |
+| Heading, Text | the measured styles only (these are looks), plus `level`/`as` separate from the style, `align`, `tone` for the measured colours |
+| Image | `alt` (required), width and height, `ratio` for the measured ratios, `priority`, a failed-to-load state |
+| Form field (if the source has a form) | label, hint, error, `required`, `disabled`, `aria-describedby` |
+| Any interactive thing | hover, focus-visible, active, disabled; `forced-colors`; `prefers-reduced-motion` |
+
+How to get the values of a state the source lacks: **derive** them from existing tokens
+(hover = one step on the same ramp; disabled = the existing text colour at reduced
+opacity), add the token with a `$description` that starts "DERIVED, not measured" or
+"SYSTEM-COMPLETE, not on source", and list it in GAPS.md. Never add a new colour, radius
+or shadow for them. If the source has the state, measure it (hover the element and read
+the computed style) instead.
+
+Check in QA: for each component, the first story is the common case, there is a story
+per variant and state, and the docs page lists every prop with a `@default`.

@@ -1,0 +1,32 @@
+{
+  "component": {
+    "button": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{primitive.size.39}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{primitive.size.16}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.control}"
+      }
+    },
+    "field": {
+      "height": {
+        "$type": "dimension",
+        "$value": "{primitive.size.44}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{primitive.size.12}"
+      },
+      "check-size": {
+        "$type": "dimension",
+        "$value": "{primitive.size.20}"
+      }
+    }
+  }
+}

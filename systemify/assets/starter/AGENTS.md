@@ -53,7 +53,7 @@ server at `/mcp`; `.mcp.json` points at it.
 
 | Where | What |
 | --- | --- |
-| `tokens/tokens.json` | Every token. Edit here, then `npm run tokens` |
+| `tokens/` | Every token: `primitive.json`, `semantic/*.json`, `component.json`. Edit here, then `npm run tokens` |
 | `src/styles/` | Layer order, reset, base. `tokens.css` is generated: never edit it |
 | `src/layout/<Name>/` | Section, Container, Grid + Col, Stack, Cluster |
 | `src/components/<Name>/` | `<Name>.tsx`, `<Name>.css`, `<Name>.stories.tsx` |

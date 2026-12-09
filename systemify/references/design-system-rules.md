@@ -9,7 +9,7 @@ disagree, the rule wins. If two rules disagree, write the choice in `docs/decisi
 1. **Code is the source of truth.** Tokens and components live in code; docs and
    manifests are generated from it.
 2. **One truth in one place; everything else points to it or is generated from it.**
-   tokens.json → CSS and docs tables. Components → manifest. Never keep two
+   the `tokens/` files → CSS and docs tables. Components → manifest. Never keep two
    copies by hand.
 3. **Make the correct state the only possible state**: generate, don't sync.
 4. **Separation of concerns**: tokens decide values, layout decides placement,
@@ -60,7 +60,7 @@ disagree, the rule wins. If two rules disagree, write the choice in `docs/decisi
     anatomy (parts), every prop with values and default, its states, accessibility
     notes, and an example per variant.
 21. **Docs are generated where possible** (props from types, token tables from
-    tokens.json) and written by hand only where judgement is needed.
+    the token files) and written by hand only where judgement is needed.
 22. **Plain words for designers and PMs.** A page someone can read without code
     knowledge: "Use this when…", "Don't use it for…".
 23. **Decisions and gaps are written down**: `docs/decisions.md` (why) and `GAPS.md`

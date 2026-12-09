@@ -9,7 +9,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./styles.css": "./src/styles/index.css",
-    "./tokens.json": "./tokens/tokens.json"
+    "./tokens/*": "./tokens/*"
   },
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",

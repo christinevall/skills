@@ -8,7 +8,7 @@
  * - text.on-X goes only on surface.X (text.on-inverse on surface.inverse)  → 4.5:1
  * - every other text.* goes on every surface that has no text.on-X partner  → 4.5:1
  * - border.strong and border.focus on those same "normal" surfaces          → 3:1 (WCAG 1.4.11)
- * Plus any extra pairs listed in tokens.json under
+ * Plus any extra pairs listed in tokens/config.json under
  *   "$extensions": { "systemify": { "contrast": [["action.primary-foreground", "action.primary-background", 4.5]] } }
  * (keys without "semantic.color."). A pair that is never used can be skipped
  * the same way: { "systemify": { "contrastSkip": ["text.on-inverse"] } }.
@@ -16,6 +16,7 @@
  * Reads the resolved tokens, so run the token build first. Exits 1 on any failure.
  */
 import { readFileSync, existsSync } from 'node:fs';
+import { loadTokens } from './load-tokens.mjs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,8 +26,8 @@ const arg = (name, fallback) => {
   return resolve(root, i > -1 ? process.argv[i + 1] : fallback);
 };
 const tokens = JSON.parse(readFileSync(arg('json', 'src/tokens/tokens.resolved.json'), 'utf8'));
-const tokensJson = arg('tokens', 'tokens/tokens.json');
-const ext = existsSync(tokensJson) ? JSON.parse(readFileSync(tokensJson, 'utf8')).$extensions?.systemify ?? {} : {};
+const tokensJson = arg('tokens', 'tokens');
+const ext = existsSync(tokensJson) ? loadTokens(tokensJson).$extensions?.systemify ?? {} : {};
 
 const colors = Object.fromEntries(tokens.filter((t) => t.key.startsWith('semantic.color.')).map((t) => [t.key.replace('semantic.color.', ''), t.value]));
 const keys = Object.keys(colors);

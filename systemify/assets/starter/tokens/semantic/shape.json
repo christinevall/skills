@@ -1,0 +1,51 @@
+{
+  "semantic": {
+    "radius": {
+      "$type": "dimension",
+      "control": {
+        "$value": "{primitive.radius.4}",
+        "$description": "Buttons and inputs."
+      },
+      "image": {
+        "$value": "{primitive.radius.none}"
+      }
+    },
+    "border-width": {
+      "$type": "dimension",
+      "default": {
+        "$value": "{primitive.border-width.1}"
+      },
+      "strong": {
+        "$value": "{primitive.border-width.2}"
+      }
+    },
+    "focus": {
+      "ring-width": {
+        "$type": "dimension",
+        "$value": "{primitive.border-width.2}"
+      },
+      "ring-offset": {
+        "$type": "dimension",
+        "$value": "{primitive.border-width.2}"
+      }
+    },
+    "icon": {
+      "$type": "dimension",
+      "size-sm": {
+        "$value": "{primitive.size.16}"
+      },
+      "size-md": {
+        "$value": "{primitive.size.24}"
+      },
+      "size-lg": {
+        "$value": "{primitive.size.32}"
+      }
+    },
+    "shadow": {
+      "$type": "shadow",
+      "overlay": {
+        "$value": "{primitive.shadow.lg}"
+      }
+    }
+  }
+}

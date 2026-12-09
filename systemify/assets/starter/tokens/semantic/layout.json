@@ -1,0 +1,124 @@
+{
+  "semantic": {
+    "layout": {
+      "$description": "The layout grid, per mode.",
+      "columns": {
+        "$type": "number",
+        "$value": 4,
+        "$extensions": {
+          "systemify": {
+            "modes": {
+              "md": 8,
+              "lg": 12
+            }
+          }
+        }
+      },
+      "gutter": {
+        "$type": "dimension",
+        "$value": "{primitive.size.16}",
+        "$extensions": {
+          "systemify": {
+            "modes": {
+              "md": "{primitive.size.24}",
+              "lg": "{primitive.size.32}"
+            }
+          }
+        }
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "{primitive.size.24}",
+        "$extensions": {
+          "systemify": {
+            "modes": {
+              "md": "{primitive.size.40}",
+              "lg": "{primitive.size.56}"
+            }
+          }
+        },
+        "$description": "Space between the screen edge and the content."
+      },
+      "content-width": {
+        "$type": "dimension",
+        "$value": "{primitive.size.1168}",
+        "$description": "Maximum content width. On wider screens the margins grow."
+      },
+      "header-height": {
+        "$type": "dimension",
+        "$value": "{primitive.size.71}"
+      },
+      "prose-width": {
+        "$type": "dimension",
+        "$value": "{primitive.size.800}",
+        "$description": "Centred intro text and dialogs."
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "$description": "Named spacing. section-* change per breakpoint.",
+      "section-lg": {
+        "$value": "{primitive.size.40}",
+        "$extensions": {
+          "systemify": {
+            "modes": {
+              "md": "{primitive.size.56}",
+              "lg": "{primitive.size.80}"
+            }
+          }
+        }
+      },
+      "section-md": {
+        "$value": "{primitive.size.24}",
+        "$extensions": {
+          "systemify": {
+            "modes": {
+              "md": "{primitive.size.32}",
+              "lg": "{primitive.size.40}"
+            }
+          }
+        }
+      },
+      "page-header": {
+        "$value": "{primitive.size.36}",
+        "$description": "Above and below the page title."
+      },
+      "2xs": {
+        "$value": "{primitive.size.4}"
+      },
+      "xs": {
+        "$value": "{primitive.size.8}"
+      },
+      "sm": {
+        "$value": "{primitive.size.12}",
+        "$description": "Paragraph to paragraph."
+      },
+      "md": {
+        "$value": "{primitive.size.16}",
+        "$description": "Between list entries."
+      },
+      "lg": {
+        "$value": "{primitive.size.24}",
+        "$description": "Heading to text, text to link."
+      },
+      "xl": {
+        "$value": "{primitive.size.32}"
+      },
+      "2xl": {
+        "$value": "{primitive.size.48}"
+      },
+      "footer": {
+        "$value": "{primitive.size.20}"
+      }
+    },
+    "layer": {
+      "$type": "number",
+      "header": {
+        "$value": 100
+      },
+      "overlay": {
+        "$value": 1000
+      }
+    }
+  }
+}

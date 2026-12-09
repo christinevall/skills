@@ -13,7 +13,7 @@ person said to go straight through.
 | Role | Owns | Deliverable |
 | --- | --- | --- |
 | 🔎 Researcher | Intake, measurement | `docs/audit.md`, screenshots, measure JSON, `content/*.json` |
-| 🎨 Design lead | Foundations | `tokens/tokens.json`, Foundations pages in Storybook |
+| 🎨 Design lead | Foundations | `tokens/` (one file per tier), Foundations pages in Storybook |
 | 🛠️ Engineer | Layout, components, patterns, templates | `src/**`, every component with CSS, stories, tests |
 | ♿ Accessibility and QA | Quality | Passing `npm run check` and `npm test`, a keyboard pass, a GAPS list |
 | 📚 Docs and enablement | Hand-off | AGENTS.md, Getting started, Prototyping with AI, decisions, README |
@@ -50,7 +50,7 @@ layout feature there before writing it (`css.md` says how to install it; the per
   component library unless the browser cannot do it, and then written down as a decision.
 - **Storybook 10** with addon-docs, addon-a11y (`test: 'error'`), addon-vitest
   (Playwright Chromium) and addon-mcp, `features.componentsManifest`.
-- **Tokens**: one DTCG `tokens.json`, built by the bundled script.
+- **Tokens**: DTCG JSON in a `tokens/` folder, **one file per tier** (`primitive.json`, `semantic/*.json` by category, `component.json`, `config.json`), merged and built by the bundled script.
 - Versions and facts: `references/tooling.md` (checked 2026-10-27; re-check before installing).
 
 ## Setup
@@ -62,12 +62,12 @@ cd <project> && npm install && npx playwright install chromium
 npm run check && npm test          # must pass before you change anything
 ```
 
-Pick a 2–3 letter prefix from the name, set it in `tokens.json`
+Pick a 2–3 letter prefix from the name, set it in `tokens/config.json`
 (`$extensions.systemify.prefix`) and rename the `ds-` classes and `--ds-` variables
 everywhere (tested: checks and tests still pass after it):
 
 ```bash
-sed -i '' 's/"prefix": "ds"/"prefix": "ac"/' tokens/tokens.json      # macOS sed; on Linux drop ''
+sed -i '' 's/"prefix": "ds"/"prefix": "ac"/' tokens/config.json      # macOS sed; on Linux drop ''
 grep -rlE "(^|[^a-z])ds-" src .storybook | xargs sed -i '' -E 's/(^|[^a-z])ds-/\1ac-/g'
 ```
  Pick a free Storybook port and set
@@ -98,9 +98,13 @@ replaced or deleted in step 2.
 
 Read `references/intake-and-audit.md` and `references/layout.md`.
 
-- URL: measure at 375, 1024, 1440 with `assets/measure-site.js` in the browser,
-  screenshot every page at every width, collect the copy word for word into
-  `content/*.json`, download the images in use.
+- URL: **choose the measuring widths from the site's own breakpoints** (natural
+  breakpoints, `references/intake-and-audit.md`, "Which widths"): read its `@media` rules,
+  then measure one width inside every mode (for breakpoints at 800 and 1280: 375, 1024
+  and 1440). Run `assets/measure-site.js` at each, screenshot every page at every width,
+  collect the copy word for word into `content/*.json`, download the images in use.
+  If the person names widths that leave a mode unmeasured, say so before measuring and
+  ask. Do not cut widths to save cost: cut pages (see "Scope" below).
 - Design file: read only, through whatever connection to the design tool is available. Never write to it.
 - Description: record every value as "chosen, not measured".
 - Turn numbers into rules: breakpoints, colour roles, text styles (one per role, size
@@ -112,7 +116,8 @@ Read `references/intake-and-audit.md` and `references/layout.md`.
 
 Read `references/tokens.md`.
 
-- Replace the demo values in `tokens.json` with the audit's. Delete what the source does
+- Replace the demo values in the `tokens/` files with the audit's.
+  Keep the file layout (`references/tokens.md`, "Files"): tiers never share a file. Delete what the source does
   not use. Primitives named by value, semantics by purpose, component tokens only
   for values a component really owns.
 - Breakpoints as tokens; responsive values with `$extensions.systemify.modes`
@@ -192,7 +197,8 @@ Then by hand, and write down what you did not do:
   there), and run the try-it prompt from the Prototyping page once.
 
 **The usability check is required** (`components.md`, section 8): a fresh subagent
-gets only the MCP and AGENTS.md and builds two screens that are not on the source.
+gets only the MCP and AGENTS.md and builds two screens that are not on the source
+(one is enough for a small learning run).
 Count invented props, guesses between components, and added CSS. Each one is fixed
 (rename, default, merge, slot, docs) or logged in GAPS.md with the reason it stays.
 Then the designer read: is each component's first story the common case, and does its
@@ -215,7 +221,19 @@ docs page say when to use something else?
   what differs from the source and why, what was not checked, how to run it, one
   prompt to try with the MCP. Tag follow-ups 🎨 Design · 🛠️ Dev · 🤝 Shared.
 
+## Scope: how to keep a run small
+
+Cut **pages and optional steps**, never widths. Sensible small scope: the home page plus
+one subpage that uses a *different layout* (the second page is what shows whether the
+components are reusable). Optional steps, each only on request: the Astro rebuild, a
+second usability screen, the "Before and after" page.
+
 ## Optional: the real site in Astro
+
+Astro is a tool that turns the same components and `content/*.json` into the finished,
+fast website (plain HTML files with no JavaScript sent to visitors). Storybook is where
+the system is documented and tested; Astro is how it would go live. Not needed to learn
+the method; skip it unless the person wants the real site rebuilt too.
 
 When the person wants the live site rebuilt too: make the project a workspace
 (`packages/<name>` for the system, `apps/site` for Astro 7 with `@astrojs/react`).
@@ -226,8 +244,15 @@ Measure the built site against the source like in step 1.
 
 ## Rules that hold everywhere
 
-- Nothing invented. No dark mode, fluid type, radii, shadows, sections or components
-  the source does not have, unless asked. A prototype-only component is marked so.
+- **Nothing invented in how things look or what they say.** No dark mode, fluid type,
+  radii, shadows, sections, colours or copy the source does not have, unless asked.
+  A prototype-only component is marked so.
+- **But complete in how things work.** The rule above does not cover a component's
+  API and states. Every component gets the usual variants, sizes, states and slots
+  (`references/components.md`, section 9), each marked "system-complete, not on source"
+  in the audit, the token `$description` and GAPS.md. States the source has are
+  measured; states it lacks (hover, focus, disabled, loading) are derived from existing
+  tokens and marked "derived". A token mode is never left empty (`references/tokens.md`).
 - Original copy, word for word. Demo content where students or the public see it:
   fictional names, `example.com`.
 - Plain-English comments, written for a designer reading the file.

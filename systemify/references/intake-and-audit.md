@@ -36,6 +36,24 @@ for the look; the description wins for intent. Write both down.
 
 ## 2. Measure
 
+### Which widths
+
+Follow the **natural breakpoints**: the widths where the layout really changes.
+
+1. Read the site's `@media` rules (the script returns them as `media`). A site with
+   breakpoints at 800 and 1280 has three modes: below 800, 800 to 1279, 1280 and up.
+2. Measure **one width inside every mode**: 375, 1024 and 1440 for that example. Pick a
+   second width in the same mode only to check for fluid values (if a size is the same at
+   two widths in one mode, it is fixed; if not, it is fluid and the audit says so).
+3. No breakpoints (a builder, a design file, a picture): find the widths where the layout
+   changes, or use 375, 1024 and 1440 and write "chosen, not measured".
+4. If the person names other widths, use them, but if a mode stays unmeasured, say so
+   before measuring and ask: *measure it, or mark it derived?* Never ship an empty mode.
+5. Things only visible at some widths (a nav that is a menu button below a width) get a
+   width check on their own: measure at one width on each side of the suspected switch.
+   A switch point guessed from the breakpoints can be wrong: on one site the full
+   navigation appeared only from 1280, not from 800.
+
 For a URL, per width:
 
 ```text

@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenCounts, TokenTable } from './TokenDocs';
+
+<Meta title="Foundations/Tokens" />
+
+# Tokens: all three tiers
+
+<TokenCounts />
+
+Every value lives in the `tokens/` folder, one file per tier: `primitive.json`, `semantic/*.json` (colour, typography, layout, shape, motion) and `component.json`. Components use **semantic** tokens
+(and their own **component** tokens), never primitives. The columns "Points to"
+show the chain: component → semantic → primitive.
+
+## Tier 1 · Primitive (the raw palette and scales)
+
+<TokenTable prefix="primitive." />
+
+## Tier 2 · Semantic (what a value is for)
+
+<TokenTable prefix="semantic." />
+
+## Tier 3 · Component (one component's own values)
+
+<TokenTable prefix="component." />

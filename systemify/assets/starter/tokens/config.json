@@ -1,0 +1,8 @@
+{
+  "$description": "The one source for every value. Demo values from a worked example: replace every value with what the audit measured, delete what the source does not use. Run `npm run tokens` after a change.",
+  "$extensions": {
+    "systemify": {
+      "prefix": "ds"
+    }
+  }
+}

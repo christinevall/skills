@@ -1,0 +1,296 @@
+{
+  "primitive": {
+    "$description": "Raw values. Components never use these directly.",
+    "color": {
+      "$type": "color",
+      "neutral": {
+        "0": {
+          "$value": "#FFFFFF"
+        },
+        "100": {
+          "$value": "#F2F2F2"
+        },
+        "200": {
+          "$value": "#E2E2E2"
+        },
+        "500": {
+          "$value": "#6A6A6A"
+        },
+        "700": {
+          "$value": "#393939"
+        },
+        "800": {
+          "$value": "#2C2C2C"
+        },
+        "900": {
+          "$value": "#161616"
+        },
+        "1000": {
+          "$value": "#000000"
+        }
+      },
+      "orange": {
+        "500": {
+          "$value": "#FF6330"
+        }
+      },
+      "green": {
+        "50": {
+          "$value": "#EEF7EE"
+        },
+        "500": {
+          "$value": "#48A74B"
+        },
+        "700": {
+          "$value": "#2B6E2E"
+        }
+      },
+      "amber": {
+        "500": {
+          "$value": "#F79345"
+        }
+      },
+      "red": {
+        "50": {
+          "$value": "#FCEEEE"
+        },
+        "700": {
+          "$value": "#B3261E"
+        }
+      },
+      "alpha": {
+        "black-40": {
+          "$value": "rgb(0 0 0 / 0.4)"
+        }
+      }
+    },
+    "font": {
+      "family": {
+        "$type": "fontFamily",
+        "sans": {
+          "$value": [
+            "ui-sans-serif",
+            "system-ui",
+            "sans-serif"
+          ]
+        }
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "regular": {
+          "$value": 400
+        },
+        "medium": {
+          "$value": 500
+        },
+        "bold": {
+          "$value": 700
+        }
+      },
+      "size": {
+        "11": {
+          "$value": "0.6875rem"
+        },
+        "12": {
+          "$value": "0.75rem"
+        },
+        "16": {
+          "$value": "1rem"
+        },
+        "20": {
+          "$value": "1.25rem"
+        },
+        "24": {
+          "$value": "1.5rem"
+        },
+        "32": {
+          "$value": "2rem"
+        },
+        "40": {
+          "$value": "2.5rem"
+        },
+        "48": {
+          "$value": "3rem"
+        },
+        "72": {
+          "$value": "4.5rem"
+        },
+        "96": {
+          "$value": "6rem"
+        },
+        "$type": "dimension",
+        "$description": "Named by their pixel size at the default browser setting; the values are rem."
+      },
+      "line-height": {
+        "110": {
+          "$value": 1.1
+        },
+        "120": {
+          "$value": 1.2
+        },
+        "125": {
+          "$value": 1.25
+        },
+        "145": {
+          "$value": 1.45
+        },
+        "170": {
+          "$value": 1.7
+        },
+        "175": {
+          "$value": 1.75
+        },
+        "$type": "number"
+      },
+      "letter-spacing": {
+        "0": {
+          "$value": "0em"
+        },
+        "$type": "dimension",
+        "$description": "Measured in px on the site, converted to em so it scales with the text. n200 = minus 0.020em.",
+        "n200": {
+          "$value": "-0.02em"
+        },
+        "n190": {
+          "$value": "-0.019em"
+        },
+        "n140": {
+          "$value": "-0.014em"
+        },
+        "n100": {
+          "$value": "-0.01em"
+        },
+        "n80": {
+          "$value": "-0.008em"
+        },
+        "n60": {
+          "$value": "-0.006em"
+        },
+        "n50": {
+          "$value": "-0.005em"
+        }
+      }
+    },
+    "size": {
+      "0": {
+        "$value": "0rem"
+      },
+      "2": {
+        "$value": "0.125rem"
+      },
+      "4": {
+        "$value": "0.25rem"
+      },
+      "8": {
+        "$value": "0.5rem"
+      },
+      "12": {
+        "$value": "0.75rem"
+      },
+      "16": {
+        "$value": "1rem"
+      },
+      "20": {
+        "$value": "1.25rem"
+      },
+      "24": {
+        "$value": "1.5rem"
+      },
+      "32": {
+        "$value": "2rem"
+      },
+      "36": {
+        "$value": "2.25rem"
+      },
+      "39": {
+        "$value": "2.4375rem"
+      },
+      "40": {
+        "$value": "2.5rem"
+      },
+      "44": {
+        "$value": "2.75rem"
+      },
+      "48": {
+        "$value": "3rem"
+      },
+      "56": {
+        "$value": "3.5rem"
+      },
+      "71": {
+        "$value": "4.4375rem"
+      },
+      "80": {
+        "$value": "5rem"
+      },
+      "800": {
+        "$value": "50rem"
+      },
+      "1168": {
+        "$value": "73rem"
+      },
+      "$type": "dimension",
+      "$description": "Spacing and sizing, named by pixels at the default browser setting; values are rem."
+    },
+    "radius": {
+      "4": {
+        "$value": "0.25rem"
+      },
+      "8": {
+        "$value": "0.5rem"
+      },
+      "$type": "dimension",
+      "none": {
+        "$value": "0rem"
+      }
+    },
+    "border-width": {
+      "1": {
+        "$value": "1px"
+      },
+      "2": {
+        "$value": "2px"
+      },
+      "$type": "dimension",
+      "$description": "px on purpose: a hairline stays a hairline at any zoom."
+    },
+    "breakpoint": {
+      "$type": "dimension",
+      "$description": "Measured from the site's CSS. em in media queries, so they follow the browser's font size.",
+      "md": {
+        "$value": "50em",
+        "$description": "800px"
+      },
+      "lg": {
+        "$value": "80em",
+        "$description": "1280px"
+      }
+    },
+    "duration": {
+      "$type": "duration",
+      "fast": {
+        "$value": "150ms"
+      },
+      "base": {
+        "$value": "250ms"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    "shadow": {
+      "$type": "shadow",
+      "lg": {
+        "$value": "0 16px 40px rgb(0 0 0 / 0.16), 0 4px 12px rgb(0 0 0 / 0.08)"
+      }
+    }
+  }
+}

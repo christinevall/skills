@@ -1,0 +1,321 @@
+{
+  "semantic": {
+    "typography": {
+      "$description": "The responsive variables behind the text styles: size, line height and tracking per breakpoint..",
+      "display-lg": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.48}",
+          "$extensions": {
+            "systemify": {
+              "modes": {
+                "md": "{primitive.font.size.72}",
+                "lg": "{primitive.font.size.96}"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{primitive.font.line-height.120}",
+          "$extensions": {
+            "systemify": {
+              "modes": {
+                "md": "{primitive.font.line-height.110}",
+                "lg": "{primitive.font.line-height.110}"
+              }
+            }
+          }
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$value": "{primitive.font.letter-spacing.n100}",
+          "$extensions": {
+            "systemify": {
+              "modes": {
+                "md": "{primitive.font.letter-spacing.n140}",
+                "lg": "{primitive.font.letter-spacing.n190}"
+              }
+            }
+          }
+        }
+      },
+      "heading-lg": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.32}",
+          "$extensions": {
+            "systemify": {
+              "modes": {
+                "md": "{primitive.font.size.40}",
+                "lg": "{primitive.font.size.40}"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{primitive.font.line-height.125}"
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$value": "{primitive.font.letter-spacing.n60}",
+          "$extensions": {
+            "systemify": {
+              "modes": {
+                "md": "{primitive.font.letter-spacing.n80}",
+                "lg": "{primitive.font.letter-spacing.n80}"
+              }
+            }
+          }
+        }
+      },
+      "heading-md": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.24}",
+          "$extensions": {
+            "systemify": {
+              "modes": {
+                "md": "{primitive.font.size.32}",
+                "lg": "{primitive.font.size.32}"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{primitive.font.line-height.125}"
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$value": "{primitive.font.letter-spacing.n200}"
+        }
+      },
+      "heading-sm": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.24}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{primitive.font.line-height.125}"
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$value": "{primitive.font.letter-spacing.n200}"
+        }
+      },
+      "body-lg": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.20}",
+          "$extensions": {
+            "systemify": {
+              "modes": {
+                "md": "{primitive.font.size.24}",
+                "lg": "{primitive.font.size.24}"
+              }
+            }
+          }
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{primitive.font.line-height.145}"
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$value": "{primitive.font.letter-spacing.n50}"
+        }
+      },
+      "body-md": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.16}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{primitive.font.line-height.170}"
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$value": "{primitive.font.letter-spacing.n200}"
+        }
+      },
+      "body-md-italic": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.16}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{primitive.font.line-height.175}"
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$value": "{primitive.font.letter-spacing.0}"
+        }
+      },
+      "label-md": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.16}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{primitive.font.line-height.145}"
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$value": "{primitive.font.letter-spacing.n50}"
+        }
+      },
+      "body-sm": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.12}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{primitive.font.line-height.170}"
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$value": "{primitive.font.letter-spacing.n200}"
+        }
+      },
+      "label-sm": {
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.11}"
+        },
+        "line-height": {
+          "$type": "number",
+          "$value": "{primitive.font.line-height.125}"
+        },
+        "letter-spacing": {
+          "$type": "dimension",
+          "$value": "{primitive.font.letter-spacing.n200}"
+        }
+      }
+    },
+    "text": {
+      "$type": "typography",
+      "$description": "Text styles, named category-size-modifier (the scheme most large design systems use): display, heading, body, label × lg / md / sm, with -strong or -italic when only the weight or style changes. One style per role: its size changes per breakpoint inside the token. Components apply a whole style: font: var(--ds-text-heading-lg).",
+      "display-lg": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontWeight": "{primitive.font.weight.bold}",
+          "fontSize": "{semantic.typography.display-lg.font-size}",
+          "lineHeight": "{semantic.typography.display-lg.line-height}",
+          "letterSpacing": "{semantic.typography.display-lg.letter-spacing}"
+        }
+      },
+      "heading-lg": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontWeight": "{primitive.font.weight.bold}",
+          "fontSize": "{semantic.typography.heading-lg.font-size}",
+          "lineHeight": "{semantic.typography.heading-lg.line-height}",
+          "letterSpacing": "{semantic.typography.heading-lg.letter-spacing}"
+        }
+      },
+      "heading-md": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontWeight": "{primitive.font.weight.bold}",
+          "fontSize": "{semantic.typography.heading-md.font-size}",
+          "lineHeight": "{semantic.typography.heading-md.line-height}",
+          "letterSpacing": "{semantic.typography.heading-md.letter-spacing}"
+        }
+      },
+      "heading-sm": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontWeight": "{primitive.font.weight.bold}",
+          "fontSize": "{semantic.typography.heading-sm.font-size}",
+          "lineHeight": "{semantic.typography.heading-sm.line-height}",
+          "letterSpacing": "{semantic.typography.heading-sm.letter-spacing}"
+        },
+        "$description": "Card titles, list headings, contact links. 1.5rem."
+      },
+      "body-lg": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontWeight": "{primitive.font.weight.regular}",
+          "fontSize": "{semantic.typography.body-lg.font-size}",
+          "lineHeight": "{semantic.typography.body-lg.line-height}",
+          "letterSpacing": "{semantic.typography.body-lg.letter-spacing}"
+        }
+      },
+      "body-md": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontWeight": "{primitive.font.weight.regular}",
+          "fontSize": "{semantic.typography.body-md.font-size}",
+          "lineHeight": "{semantic.typography.body-md.line-height}",
+          "letterSpacing": "{semantic.typography.body-md.letter-spacing}"
+        },
+        "$description": "Paragraphs. 1rem."
+      },
+      "body-md-strong": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontWeight": "{primitive.font.weight.bold}",
+          "fontSize": "{semantic.typography.body-md.font-size}",
+          "lineHeight": "{semantic.typography.body-md.line-height}",
+          "letterSpacing": "{semantic.typography.body-md.letter-spacing}"
+        }
+      },
+      "body-md-italic": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontWeight": "{primitive.font.weight.regular}",
+          "fontStyle": "italic",
+          "fontSize": "{semantic.typography.body-md-italic.font-size}",
+          "lineHeight": "{semantic.typography.body-md-italic.line-height}",
+          "letterSpacing": "{semantic.typography.body-md-italic.letter-spacing}"
+        }
+      },
+      "label-md": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontWeight": "{primitive.font.weight.regular}",
+          "fontSize": "{semantic.typography.label-md.font-size}",
+          "lineHeight": "{semantic.typography.label-md.line-height}",
+          "letterSpacing": "{semantic.typography.label-md.letter-spacing}"
+        },
+        "$description": "Navigation."
+      },
+      "label-md-strong": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontWeight": "{primitive.font.weight.medium}",
+          "fontSize": "{semantic.typography.label-md.font-size}",
+          "lineHeight": "{semantic.typography.label-md.line-height}",
+          "letterSpacing": "{semantic.typography.label-md.letter-spacing}"
+        },
+        "$description": "Buttons, form labels."
+      },
+      "body-sm": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontWeight": "{primitive.font.weight.regular}",
+          "fontSize": "{semantic.typography.body-sm.font-size}",
+          "lineHeight": "{semantic.typography.body-sm.line-height}",
+          "letterSpacing": "{semantic.typography.body-sm.letter-spacing}"
+        },
+        "$description": "Dates under article titles, small print."
+      },
+      "label-sm": {
+        "$value": {
+          "fontFamily": "{primitive.font.family.sans}",
+          "fontWeight": "{primitive.font.weight.bold}",
+          "fontSize": "{semantic.typography.label-sm.font-size}",
+          "lineHeight": "{semantic.typography.label-sm.line-height}",
+          "letterSpacing": "{semantic.typography.label-sm.letter-spacing}"
+        }
+      }
+    }
+  }
+}
