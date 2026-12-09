@@ -72,6 +72,10 @@ Also collect by hand:
 - Interactions: what opens, what moves, what changes on hover. Click through it.
 - Fonts: family, weights in use, licence (Google Fonts? self-hosted? Adobe?).
 
+**Text that sits at the same place in two layouts is evidence.** Record each text block's
+left edge, width and top for every width in the audit; the fidelity check later compares
+exactly these.
+
 ## 3. Turn numbers into a system
 
 Work through these in order and write each into `docs/audit.md`:

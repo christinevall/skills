@@ -20,6 +20,7 @@
     "test": "vitest run --project=storybook",
     "validate": "node scripts/validate.mjs",
     "contrast": "node scripts/check-contrast.mjs",
+    "compare": "node scripts/compare.mjs",
     "typecheck": "tsc --noEmit",
     "check": "npm run tokens && npm run typecheck && npm run validate -- --strict && npm run contrast"
   },

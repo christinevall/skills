@@ -26,6 +26,16 @@ Sidebar (two parts, one collapses) · Switcher (row → column at a threshold) �
 centring) · Grid (auto-fit columns) · Frame (aspect ratio) · Reel (horizontal scroll) ·
 Imposter (overlay) · Icon · Container. https://every-layout.dev/layouts/
 
+## Do not assume a column grid
+
+A 12-column grid is a tool, not a fact about the source. Test it: if an image is 492
+wide, a text block 620 and the gap 56 (sum = content width), no column count with
+one gutter will give both widths. Then the real rule is "fixed image width + gap, the
+text takes the rest" and that is what the component should say (as tokens on the
+component). Solve gutter and columns from two widths of the same element at two
+viewport widths; if the numbers do not fit, drop the grid for that region.
+`scripts/compare.mjs` shows it as a constant error at one width.
+
 ## Audit method (relationships, not numbers)
 
 1. Render in a real browser at each breakpoint; switch off the page's animations.

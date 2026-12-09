@@ -185,10 +185,26 @@ npm test          # every story in Chromium: render + play + axe (a11y test: 'er
 npm run build     # static Storybook + components.json
 ```
 
+**The fidelity check is required** when the source is a live site (run it before the
+hand-checks; it is the step that finds what the audit got wrong):
+
+```bash
+node scripts/compare.mjs --source <live URL> --story "http://localhost:<port>/iframe.html?id=<page-story-id>&viewMode=story" --widths <the measured widths>
+```
+
+It loads both pages at every width, matches elements by text, and writes
+`docs/fidelity/report.md` (position, size, font size, line height, page height, sorted
+by the biggest difference) plus full-page screenshots of both. Method: fix the
+**first y gap** (differences add up down the page), re-run, repeat until every
+matched element is within ±4px. A difference that comes from a wrong audit (for
+example a media row that is fixed image width + gap, not column spans) is a finding:
+correct `docs/audit.md`, then the tokens and components. Differences that stay
+(copy that changes by breakpoint, different HTML structure) go into GAPS.md with the reason.
+Look at the screenshots too; numbers do not show a missing glyph or a wrong crop.
+
 Then by hand, and write down what you did not do:
 - Keyboard through every interactive story and every page: Tab order, visible focus,
   Esc closes, focus moves in and back.
-- Compare each page story with the source screenshots at 375, 1024, 1440.
 - 200% zoom and text-only zoom; forced colours on Button, Link, form fields.
 - One heading level 1 per page, no skipped levels, alt text everywhere.
 - Open `http://localhost:<port>/manifests/components.html`: every component has a
